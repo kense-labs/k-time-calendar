@@ -1,0 +1,8 @@
+{
+  "scope": "公历工作日历，基于精确闰年与星期换算，结合周末位掩码与节假日表判断工作日并拒绝非法日期。",
+  "domain": "覆盖 2024 年 2 月闰日一周与非法日期（2 月 30 日、13 月）及法定节假日，校验周末与假日过滤。",
+  "mutant": [
+    "let is_weekend = ((cal.weekend_mask >> wd) & 1) != 0;",
+    "let is_weekend = ((cal.weekend_mask >> wd) & 1) == 0;"
+  ]
+}
