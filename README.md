@@ -1,6 +1,6 @@
 # k-time-calendar
 
-K0054 · 工作日历 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0054 · 工作日历 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 公历工作日历，基于精确闰年与星期换算，结合周末位掩码与节假日表判断工作日并拒绝非法日期。
 
@@ -11,7 +11,7 @@ K0054 · 工作日历 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import time_calendar;`：
 
 ```sh
-k add kense-labs/k-time-calendar --version "^0.1.0"
+k add kense-labs/k-time-calendar --version "^0.1.1"
 k lock
 k audit
 ```
