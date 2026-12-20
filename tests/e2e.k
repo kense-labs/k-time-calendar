@@ -17,5 +17,15 @@ fn main() {
     // 03: isolated calendar without holiday treats 2024-02-29 as workday
     let cal2 = time_calendar::Calendar { .. };
     assert(time_calendar::is_workday(cal2, 2024, 2, 29, w) == 0 && w);
+
+    // 04: invalid month & full holiday table
+    assert(time_calendar::is_workday(cal2, 2024, 13, 1, w) == 1);
+    var cal3 = time_calendar::Calendar { .. };
+    for i in 32 {
+        assert(time_calendar::add_holiday(cal3, 2024, 1 + (i / 28), 1 + (i % 28)) == 0);
+    }
+    let rc_full = time_calendar::add_holiday(cal3, 2024, 5, 1);
+    assert(rc_full == 2 && time_calendar::calendar_diagnostic(rc_full) == "holiday table full");
+    assert(time_calendar::calendar_diagnostic(0) == "ok");
     print("E2E OK");
 }
