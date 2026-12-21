@@ -9,23 +9,23 @@ struct Calendar {
     holidays:      i64[32] = [0; 32],
 }
 
-fn calendar_diagnostic(rc: i64) -> const u8[:] {
+inline fn calendar_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid civil date"; }
     return "holiday table full";
 }
 
-fn add_holiday(cal: Calendar&, year: i64, month: i64, day: i64) -> i64 {
+inline fn add_holiday(cal: Calendar&, year: i64, month: i64, day: i64) -> i64 {
     let dim = time_calendar_core::days_in_month(year, month);
     if dim == 0 || day < 1 || day > dim { return 1; }
     if cal.holiday_count >= 32 { return 2; }
     let ed = time_calendar_core::days_from_civil(year, month, day);
-    cal.holidays[cal.holiday_count] = ed;
+    cal.holidays[(cal.holiday_count) & 31] = ed;
     cal.holiday_count += 1;
     return 0;
 }
 
-fn is_workday(cal: Calendar, year: i64, month: i64, day: i64, work: bool&) -> i64 {
+inline fn is_workday(cal: Calendar, year: i64, month: i64, day: i64, work: bool&) -> i64 {
     work = false;
     let dim = time_calendar_core::days_in_month(year, month);
     if dim == 0 || day < 1 || day > dim {
@@ -39,7 +39,7 @@ fn is_workday(cal: Calendar, year: i64, month: i64, day: i64, work: bool&) -> i6
         return 0;
     }
     for i in cal.holiday_count {
-        if cal.holidays[i] == ed {
+        if cal.holidays[(i) & 31] == ed {
             work = false;
             return 0;
         }
